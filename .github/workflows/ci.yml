@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        cc: [gcc, clang]
+        exclude:
+          - os: macos-latest
+            cc: gcc
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and test
+        run: make test CC=${{ matrix.cc }} CFLAGS="-O2 -Werror"
+      - name: Smoke render
+        run: |
+          make lumen CC=${{ matrix.cc }} CFLAGS="-O2"
+          ./lumen -s cornell -w 64 -n 8 -o smoke.png
+          ./lumen -s spheres -w 96 -n 4 -o smoke.ppm
+
+  sanitizers:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        san: ["address,undefined", "thread"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test with -fsanitize=${{ matrix.san }}
+        run: >
+          make test CC=clang
+          CFLAGS="-O1 -g -fno-omit-frame-pointer -fsanitize=${{ matrix.san }}"
+          LDLIBS="-lm -lpthread -fsanitize=${{ matrix.san }}"
