@@ -2,7 +2,7 @@
 
 **A multithreaded, physically based path tracer in about 1,000 lines of dependency-free C11.**
 
-![CI](https://github.com/sharp-boy799/lumen/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/festo-asango/lumen/actions/workflows/ci.yml/badge.svg)
 ![Language](https://img.shields.io/badge/language-C11-blue)
 ![Dependencies](https://img.shields.io/badge/dependencies-libc%20%2B%20pthreads-brightgreen)
 ![Sanitizers](https://img.shields.io/badge/ASan%20%7C%20UBSan%20%7C%20TSan-clean-success)
